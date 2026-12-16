@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+lean/.lake/
+lean/audit_out.txt
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

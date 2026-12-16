@@ -1,0 +1,21 @@
+import BourinHiaiCert
+
+#print axioms BourinHiaiCert.curv_num_identity
+#print axioms BourinHiaiCert.curv_num_rat_identity
+#print axioms BourinHiaiCert.curv_num_nonneg_rat
+#print axioms BourinHiaiCert.curv_num_neg_at_one_rat
+#print axioms BourinHiaiCert.hc_cubic_witness_identity
+#print axioms BourinHiaiCert.hc_witness_strict_all_gt_four
+#print axioms BourinHiaiCert.hc_concrete_witnesses
+#print axioms BourinHiaiCert.harmonic_gap_identity
+#print axioms BourinHiaiCert.harmonic_witness_strict_rat
+#print axioms BourinHiaiCert.flag_dim_sum
+#print axioms BourinHiaiCert.flag_transverse_disjoint
+#print axioms BourinHiaiCert.prefixSum_mono_of_nonneg
+#print axioms BourinHiaiCert.prefixSum_clip_eq_of_head_nonpos
+#print axioms BourinHiaiCert.unimodal_clip_partial_sums
+#print axioms BourinHiaiCert.unimodal_clip_ge_full
+#print axioms BourinHiaiCert.diag_psi_second_deriv_nonpos
+#print axioms BourinHiaiCert.ortho_Q2_exact
+#print axioms BourinHiaiCert.ortho_Q3_exact
+#print axioms BourinHiaiCert.binom_non_geodesic_coeff
