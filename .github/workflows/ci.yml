@@ -40,8 +40,11 @@ jobs:
           python3 -c '
           import pathlib, re, sys
           src = pathlib.Path("lean/BourinHiaiCert.lean").read_text(encoding="utf-8")
-          for kw in ["sorry", "admit", "native_decide", "axiom "]:
-              if re.search(r"\b" + kw.strip() + r"\b", src):
+          # Strip block comments /- ... -/ and line comments -- ...
+          src = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          src = re.sub(r"--[^\n]*", "", src)
+          for kw in ["sorry", "admit", "native_decide", "axiom"]:
+              if re.search(r"\b" + kw + r"\b", src):
                   print(f"FORBIDDEN KEYWORD: {kw}")
                   sys.exit(1)
           print("LEAN_HYGIENE_OK")
