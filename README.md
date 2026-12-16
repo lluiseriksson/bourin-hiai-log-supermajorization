@@ -2,12 +2,12 @@
 
 Verification and formalization repository for the paper:
 
-**Complete Resolution of Bourin and Hiai's Log-Supermajorization Conjecture and Doubly Concave Anti-Norm Problem for Geometrically Convex Operator Means**  
+**Log-Supermajorization and Doubly Concave Anti-Norm Inequalities for Geometrically Convex Operator Means: Resolution of Two Problems of Bourin and Hiai**  
 Author: Lluis Eriksson (December 2026)
 
 ## Overview of Results
 
-This repository accompanies the complete unconditional resolution of both open problems posed by J.-C. Bourin and F. Hiai in *Jensen and Minkowski inequalities for operator means and anti-norms* (`arXiv:1106.2213v3`, Sept 2011; *Linear Algebra Appl.* 456 (2014), 22-53):
+This repository accompanies the resolution of both open problems posed by J.-C. Bourin and F. Hiai in *Jensen and Minkowski inequalities for operator means and anti-norms* (`arXiv:1106.2213v3`, Sept 2011; *Linear Algebra Appl.* 456 (2014), 22-53):
 
 1. **Theorem 1 (Log-Supermajorization Characterization):** A Kubo-Ando operator mean $\sigma$ with representing function $h$ satisfies $A^{\downarrow}\,\sigma\,B^{\uparrow} \prec^{w(\log)} A\,\sigma\,B \prec^{w(\log)} A^{\downarrow}\,\sigma\,B^{\downarrow}$ for all $n \ge 1$ and $A, B \in \mathbb{M}_n^{+}$ if and only if $h$ is geometrically convex on $(0, \infty)$ (equivalently, either half alone or the Minkowski determinantal inequality on diagonal $\mathbb{M}_2^{++}$).
 2. **Theorem 2 & Corollary 1 (Dual Log-Submajorization and Weighted Geometric Log-Majorization):** Geometrically concave Kubo-Ando means are characterized by two-sided log-submajorization, upgrading weighted geometric means $\#_{\alpha}$ ($\alpha \in [0, 1]$) to full two-sided log-majorization $A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow} \prec_{(\log)} A\,\#_{\alpha}\,B \prec_{(\log)} A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow}$.

@@ -12,7 +12,7 @@
   linkcolor=blue,
   citecolor=blue,
   urlcolor=blue,
-  pdftitle={Complete Resolution of Bourin and Hiai's Log-Supermajorization Conjecture and Doubly Concave Anti-Norm Problem for Geometrically Convex Operator Means},
+  pdftitle={Log-Supermajorization and Doubly Concave Anti-Norm Inequalities for Geometrically Convex Operator Means: Resolution of Two Problems of Bourin and Hiai},
   pdfauthor={Lluis Eriksson}
 }
 
@@ -36,7 +36,7 @@
 \newcommand{\preclog}{\prec_{(\log)}}
 \newcommand{\anorm}[1]{\|#1\|_{!}}
 
-\title{Complete Resolution of Bourin and Hiai's Log-Supermajorization Conjecture and Doubly Concave Anti-Norm Problem for Geometrically Convex Operator Means}
+\title{Log-Supermajorization and Doubly Concave Anti-Norm Inequalities for Geometrically Convex Operator Means: Resolution of Two Problems of Bourin and Hiai}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -44,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-We resolve completely both open problems posed by J.-C. Bourin and F. Hiai in
+We resolve two open problems posed by J.-C. Bourin and F. Hiai in
 \emph{Jensen and Minkowski inequalities for operator means and anti-norms}
 (arXiv:1106.2213v3, September 2011; \emph{Linear Algebra Appl.} 456 (2014),
 22-53). First, we prove an exact characterization of the Lidskii-Wielandt and
@@ -52,34 +52,40 @@ Ky Fan log-supermajorization relations for Kubo-Ando operator means: a Kubo-Ando
 operator mean $\sigma$ with representing function $h$ satisfies
 $A^{\downarrow}\,\sigma\,B^{\uparrow} \precwlog A\,\sigma\,B \precwlog A^{\downarrow}\,\sigma\,B^{\downarrow}$
 for all $n \ge 1$ and all $A, B \in \Mnp$ if and only if $h$ is geometrically
-convex on $(0, \infty)$; moreover, either half alone on $\mathbb{M}_2^{+}$, or
-the Minkowski determinantal inequality
+convex on $(0, \infty)$; moreover, either half alone on diagonal
+$\mathbb{M}_2^{++}$, or the Minkowski determinantal inequality
 $\det(A\,\sigma\,B)^{1/n} \ge \det(A)^{1/n}\,\sigma\,\det(B)^{1/n}$ on
-$\mathbb{M}_2^{+}$, already forces geometric convexity. Passing to the adjoint
-mean yields the dual characterization of two-sided log-submajorization for
-geometrically concave means and upgrades the weighted geometric mean relation to
-full two-sided log-majorization
+diagonal $\mathbb{M}_2^{++}$, already forces geometric convexity. Passing to
+the adjoint mean yields the dual characterization of two-sided
+log-submajorization for geometrically concave means and upgrades the weighted
+geometric mean relation to full two-sided log-majorization
 $A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow} \preclog A\,\#_{\alpha}\,B \preclog A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow}$
-for every $\alpha \in [0, 1]$. Second, we resolve affirmatively Bourin and Hiai's
-open problem following their Theorem~4.7 by proving that
+for every $\alpha \in [0, 1]$. Second, we answer affirmatively Bourin and
+Hiai's question following their Theorem~4.7 by proving that
 $\anorm{\varphi(A\,\sigma\,B)} \ge \anorm{\varphi(A)}\,\sigma\,\anorm{\varphi(B)}$
 holds for every interval $\Omega \subset [0, \infty)$, every continuous doubly
 concave function $\varphi : \Omega \to [0, \infty)$ (monotone or non-monotone),
 every geometrically convex Kubo-Ando mean $\sigma$ (in particular all operator
 $p$-means $\sigma_p$ with $0 \le p \le 1$ and Stolarsky means $f_{\alpha}$ with
 $1/2 \le \alpha \le 2$), every derived anti-norm $\anorm{\cdot}$, and all
-$A, B \in \Mn\{\Omega\}$. Third, we exhibit a one-parameter family of explicit
-rational non-geodesic Kubo-Ando means
-$h_c(t) = 2(1 + t + c\,t/(t+1))/(4+c)$ ($c \ge 0$) undergoing a sharp phase
-transition at $c_* = 4$: both main theorems hold in every dimension for
-$c \in [0, 4]$, whereas for every $c > 4$ an explicit rational witness in every
-dimension $n \ge 2$ violates log-supermajorization and determinantal Minkowski
-with exact deficit $-(c-4)^3 / ((c-2)(c+4)^2)$. The algebraic, rational, and
-combinatorial backbone is formally verified in pure \texttt{Init}-only
+$A, B \in \Mn\{\Omega\}$. Together with universal weak submajorization
+$A\,\sigma\,B \prec_w A^{\downarrow}\,\sigma\,B^{\downarrow}$ for all
+Kubo-Ando means, this yields a four-term derived anti-norm sandwich and
+complete spectral classification of the operator $p$-mean and Stolarsky
+families. Third, we analyze a one-parameter family of explicit rational
+non-geodesic Kubo-Ando means $h_c(t) = 2(1 + t + c\,t/(t+1))/(4+c)$ ($c \ge 0$)
+with exact threshold $c_* = 4$: both main theorems hold in every dimension for
+$c \in [0, 4]$, whereas for every real $c > 4$ an explicit witness in every
+dimension $n \ge 2$ (rational whenever $c \in \mathbb{Q}$) violates
+log-supermajorization and determinantal Minkowski with exact deficit
+$-(c-4)^3 / ((c-2)(c+4)^2)$. The scalar polynomial identities, rational
+threshold witnesses ($c \in \mathbb{Q}$), flag-dimension bounds, and discrete
+list-clipping inequalities are formally verified in pure \texttt{Init}-only
 Lean~4.36.0 (standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$),
-and all non-commuting matrix examples are independently certified by exact
-rational and 50-digit FLINT-Arb ball arithmetic as well as 60-digit
-\texttt{mpmath}.
+while the real-variable and matrix-analytic proofs are carried out in full in
+Sections~\ref{sec:prelim} to~\ref{sec:phase} and cross-checked on non-commuting
+examples via exact rational, 50-digit FLINT-Arb, and 60-digit \texttt{mpmath}
+computations.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -108,9 +114,12 @@ Recall the classical majorization preorders on $\Mnp$ (see
   \end{equation}
 \item \emph{Log-submajorization} $X \precsublog Y$ means
   $\prod_{j=1}^k \lambda_j(X) \le \prod_{j=1}^k \lambda_j(Y)$ for all
-  $k = 1, \dots, n$; \emph{full log-majorization} $X \preclog Y$ requires
-  $X \precsublog Y$ together with $\det(X) = \det(Y)$ (equivalently, both
-  $X \precsublog Y$ and $X \precwlog Y$).
+  $k = 1, \dots, n$; \emph{full log-majorization} $X \preclog Y$ means
+  $X \precsublog Y$ together with $\det(X) = \det(Y)$ (on $\Mnpp$, this is
+  equivalent to holding both $X \precsublog Y$ and $X \precwlog Y$, whereas on
+  singular matrices with $\det(X) = \det(Y) = 0$ the top-product definition
+  $X \precsublog Y$ with $\det(X) = \det(Y)$ is strictly stronger than
+  $X \precwlog Y$).
 \end{itemize}
 
 In the axiomatic theory of Kubo and Ando \cite{KuboAndo1980}, every operator
@@ -137,18 +146,21 @@ operator mean $\sigma^*$ is defined on $\Mnpp$ by
 $A\,\sigma^*\,B := (A^{-1}\,\sigma\,B^{-1})^{-1}$ and has representing function
 $h^*(t) := 1 / h(1/t)$, which is again operator monotone with $h^*(1) = 1$.
 
-A positive function $h$ on $(0, \infty)$ is \emph{geometrically convex}
-(respectively, \emph{geometrically concave}) if
+A continuous positive function $h$ on $(0, \infty)$ is \emph{geometrically
+convex} (respectively, \emph{geometrically concave}) if
 $h(\sqrt{st}) \le \sqrt{h(s) h(t)}$ (respectively,
-$h(\sqrt{st}) \ge \sqrt{h(s) h(t)}$) for all $s, t > 0$, equivalently if
-$g(x) := \log h(e^x)$ is convex (respectively, concave) on $\mathbb{R}$. Note
-that $h$ is geometrically convex if and only if $h^*$ is geometrically concave.
+$h(\sqrt{st}) \ge \sqrt{h(s) h(t)}$) for all $s, t > 0$, equivalently (by
+continuity of $h$ and Jensen's theorem) if $g(x) := \log h(e^x)$ is convex
+(respectively, concave) on $\mathbb{R}$. Note that $h$ is geometrically convex
+if and only if $h^*$ is geometrically concave.
 
-In their influential 2011 preprint \cite{BH2011} (published in \cite{BH2014}),
-J.-C. Bourin and F. Hiai initiated a systematic theory of \emph{symmetric
-anti-norms} $\anorm{\cdot}$ on $\Mnp$ (continuous, positively homogeneous,
-unitarily invariant, and superadditive functionals) and in particular
-\emph{derived anti-norms}
+\subsection{The Two Open Problems of Bourin and Hiai}
+\label{subsec:bh-problems}
+
+In their 2011 preprint \cite{BH2011} (published as \cite{BH2014}), J.-C. Bourin
+and F. Hiai developed a systematic theory of \emph{symmetric anti-norms}
+$\anorm{\cdot}$ on $\Mnp$ (continuous, positively homogeneous, unitarily
+invariant, and superadditive functionals) and \emph{derived anti-norms}
 \begin{equation}
 \label{eq:derived-antinorm}
   \anorm{A} \;:=\;
@@ -158,57 +170,138 @@ unitarily invariant, and superadditive functionals) and in particular
   \end{cases}
 \end{equation}
 associated with a unitarily invariant norm $\|\cdot\|$ on $\Mn$ and an exponent
-$p > 0$. Motivated by the classical Lidskii-Wielandt and Ky Fan majorizations
+$p > 0$. Recall that a continuous function $\varphi : \Omega \to [0, \infty)$ on
+an interval $\Omega \subset [0, \infty)$ is called \emph{doubly concave} if it
+is both concave and geometrically concave on $\Omega$, and a Kubo-Ando mean
+$\sigma$ is called a \emph{geodesic mean} if its representing function admits
+the integral representation $h(t) = \int_0^1 t^{\alpha}\,d\nu(\alpha)$ for a
+probability measure $\nu$ on $[0, 1]$.
+
+Motivated by the classical Lidskii-Wielandt and Ky Fan majorizations
 $A^{\downarrow} + B^{\uparrow} \prec A + B \prec A^{\downarrow} + B^{\downarrow}$,
-Bourin and Hiai formulated two explicit open problems in \cite{BH2011,BH2014}:
+Bourin and Hiai posed two explicit open problems in \cite{BH2011,BH2014}. We
+quote their statements verbatim from \cite{BH2011}:
 
 \begin{enumerate}
-\item \textbf{Bourin-Hiai Log-Supermajorization Conjecture}
-  (\cite[Eq.~(1.4) and Remark~3.8]{BH2011}): Characterize the Kubo-Ando
-  operator means $\sigma$ for which
+\item \textbf{Log-Supermajorization Conjecture}
+  (\cite[Section~1, Eq.~(1.4), and Section~3, Remark~3.8]{BH2011}):
+  Considering the two-sided log-supermajorization
   \begin{equation}
   \label{eq:bh-conj}
     A^{\downarrow}\,\sigma\,B^{\uparrow} \;\precwlog\; A\,\sigma\,B
-    \;\precwlog\; A^{\downarrow}\,\sigma\,B^{\downarrow}
+    \;\precwlog\; A^{\downarrow}\,\sigma\,B^{\downarrow},
   \end{equation}
-  holds for all $A, B \in \Mnp$. Bourin and Hiai verified both relations for
-  the arithmetic mean $\nabla$ and the symmetric geometric mean $\#$, verified
-  only the right relation for weighted geometric means $\#_{\alpha}$
-  ($\alpha \in [0, 1]$), and conjectured \eqref{eq:bh-conj} for every Kubo-Ando
-  operator mean whose representing function is geometrically convex.
-\item \textbf{Bourin-Hiai Doubly Concave Anti-Norm Problem}
-  (\cite[Remark following Proof of Theorem~4.7]{BH2011}): Call a function
-  $\varphi : \Omega \to [0, \infty)$ on a positive interval
-  $\Omega \subset [0, \infty)$ \emph{doubly concave} if $\varphi$ is
-  continuous, concave, and geometrically concave on $\Omega$. Bourin and Hiai
-  proved in Theorem~4.7 of \cite{BH2011,BH2014} that for every doubly concave
-  $\varphi$, every derived anti-norm $\anorm{\cdot}$, and every \emph{geodesic
-  mean} $\sigma$ (a mean with representing function
-  $h(t) = \int_0^1 t^{\alpha}\,d\nu(\alpha)$ for a probability measure $\nu$ on
-  $[0, 1]$),
+  Bourin and Hiai wrote in their Introduction:
+  \begin{quote}
+  \emph{``Although the problem of characterizing $\sigma$ for which two
+  relations in \eqref{eq:bh-conj} hold is left open, we prove a partial result
+  when $\sigma$ is a geodesic mean.''}
+  \end{quote}
+  In Remark~3.8 of \cite{BH2011} they stated the explicit conjecture:
+  \begin{quote}
+  \emph{``After these considerations we may conjecture \eqref{eq:bh-conj} for
+  any operator mean $\sigma$ whose representing function is geometrically
+  convex.''}
+  \end{quote}
+\item \textbf{Doubly Concave Anti-Norm Problem}
+  (\cite[Section~4, following the Proof of Theorem~4.7]{BH2011}):
+  In Theorem~4.7 of \cite{BH2011,BH2014}, Bourin and Hiai proved that for every
+  doubly concave function $\varphi$ on $\Omega \subset [0, \infty)$, every
+  derived anti-norm $\anorm{\cdot}$, and every geodesic mean $\sigma$,
   \begin{equation}
   \label{eq:bh-thm47}
     \anorm{\varphi(A\,\sigma\,B)} \;\ge\;
     \anorm{\varphi(A)}\,\sigma\,\anorm{\varphi(B)}
   \end{equation}
   for all $A, B \in \Mn\{\Omega\}$ (matrices in $\Mnp$ with spectrum in
-  $\Omega$). They explicitly asked whether \eqref{eq:bh-thm47} extends to the
-  entire class of geometrically convex operator means, highlighting in
-  particular the non-geodesic operator $p$-means $\sigma_p$
-  ($b_p(t) = ((1 + t^p)/2)^{1/p}$, $0 < p < 1$, $p^{-1} \notin \mathbb{N}$).
+  $\Omega$). Immediately following the proof of Theorem~4.7, they wrote:
+  \begin{quote}
+  \emph{``We do not know whether Theorem~4.7 can be generalized or not to the
+  whole class of operator means whose representing functions are geometrically
+  convex, especially whether it holds for the operator $p$-means $\sigma_p$
+  with $0 \le p \le 1$ (see Example~3.11).''}
+  \end{quote}
+  In their Concluding Remarks (\cite[Section~7]{BH2011}), they reiterated:
+  \begin{quote}
+  \emph{``The binomial operator means $\sigma_{1/m}$ (Example~3.11) and the
+  logarithmic operator mean are cases of special interest deserving further
+  investigation.''}
+  \end{quote}
 \end{enumerate}
 
-Subsequent work by Hiai \cite{Hiai2016,Hiai2025} and Bourin-Hiai \cite{BH2015}
-further developed log-supermajorization for weighted geometric and
-quasi-geometric means, while Wada \cite{Wada2019} investigated scalar
-subclasses of geometrically convex operator means ($\mathrm{GCV} \subsetneq \mathrm{PMI}$).
-However, both general problems \eqref{eq:bh-conj} and \eqref{eq:bh-thm47} for
-arbitrary geometrically convex Kubo-Ando means remained open.
+\subsection{Prior Results and Technical Obstructions}
+\label{subsec:prior-art}
 
-In this paper, we resolve both problems completely and unconditionally across
-all matrix dimensions $n \ge 1$.
+To delineate precisely what is new in the present work, we summarize what was
+known in \cite{BH2011,BH2014} and subsequent literature, and why earlier
+proof techniques did not settle \eqref{eq:bh-conj} or \eqref{eq:bh-thm47}:
 
-\begin{theorem}[Complete Characterization of Bourin-Hiai Log-Supermajorization]
+\begin{itemize}
+\item \textbf{What \cite{BH2011,BH2014} established.} For \eqref{eq:bh-conj},
+  Bourin and Hiai observed that both inequalities hold for the arithmetic mean
+  $\nabla$ (directly from Lidskii-Wielandt majorization) and for the symmetric
+  geometric mean $\#$ (from the unitary factorization
+  $A\,\#\,B = A^{1/2} V B^{1/2}$ combined with Gel'fand-Naimark and Horn
+  log-majorization). For general weighted geometric means $\#_{\alpha}$
+  ($\alpha \in [0, 1]$), they proved only the \emph{right} relation
+  $A\,\#_{\alpha}\,B \preclog A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow}$
+  (\cite[Corollary~3.6]{BH2011}), leaving the left relation
+  $A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow} \precwlog A\,\#_{\alpha}\,B$
+  unproved for $\alpha \neq 1/2$. For general geodesic means
+  $h(t) = \int_0^1 t^{\alpha}\,d\nu(\alpha)$, Proposition~3.7 of \cite{BH2011}
+  gave only the strictly weaker $k$-th-root inequality
+  $\Delta_k(A\,\sigma\,B) \ge \Delta_k(A)\,\sigma\,\Delta_k(B)$ rather than
+  $A\,\sigma\,B \precwlog A^{\downarrow}\,\sigma\,B^{\downarrow}$, and no
+  upper bound comparable to the left relation of \eqref{eq:bh-conj}. For
+  \eqref{eq:bh-thm47}, Theorem~4.7 of \cite{BH2011} was restricted strictly to
+  geodesic means.
+\item \textbf{Subsequent work (2015-2026).} Bourin and Hiai \cite{BH2015}
+  extended anti-norm theory to finite von Neumann algebras. Hiai
+  \cite{Hiai2016} established Araki-type power-monotonicity
+  log-supermajorizations
+  $\lambda(\Phi(A^r)\,\#_{\alpha}\,\Psi(B^r)) \precwlog \lambda^r(\Phi(A)\,\#_{\alpha}\,\Psi(B))$
+  specifically for weighted geometric means $\#_{\alpha}$ via antisymmetric
+  tensor powers. Wada \cite{Wada2019} studied scalar classes of representing
+  functions ($\mathrm{GCV} \subsetneq \mathrm{PMI}$), showing that every
+  geometrically convex representing function satisfies $h(t)^p \le h(t^p)$ for
+  $p > 1$, without addressing matrix majorization or anti-norms. Hiai
+  \cite{Hiai2025} investigated log-majorizations \emph{between} different
+  quasi-geometric means (such as R\'enyi and spectral geometric means versus
+  Kubo-Ando geometric means), rather than the rearrangement problem
+  \eqref{eq:bh-conj} or the doubly concave anti-norm problem
+  \eqref{eq:bh-thm47}.
+\item \textbf{Three structural obstructions overcome here.}
+  First, the classical compound-matrix method of Ando-Hiai \cite{AH1994} and
+  Hiai \cite{Hiai2016} relies on the multiplicativity identity
+  $\Lambda^k(A\,\#_{\alpha}\,B) = (\Lambda^k A)\,\#_{\alpha}\,(\Lambda^k B)$,
+  which fails for every non-multiplicative Kubo-Ando mean (including the
+  logarithmic mean, binomial means $\sigma_{1/m}$, and all $\sigma_p$ with
+  $p \neq 0$). We bypass compound matrices entirely by combining $k$-dimensional
+  subspace compression (via Kubo-Ando's transformer inequality and a
+  Poincar\'e-dual flag-selection lemma, Lemma~\ref{lem:flag}) with
+  $k \times k$ determinant bounds (Lemma~\ref{lem:det}) and adjoint duality
+  $\sigma \leftrightarrow \sigma^*$.
+  Second, Bourin and Hiai's proof of Theorem~4.7 depended essentially on the
+  geodesic integral $A\,\sigma\,B = \int_0^1 A\,\#_{\alpha}\,B\,d\nu(\alpha)$
+  to invoke unitary-orbit Jensen's inequality (\cite[Theorem~1.1]{BH2011})
+  and integrate over $\alpha$; as proved in \cite[Example~3.11]{BH2011},
+  no such representation exists for $\sigma_p$ when $p \in (0, 1)$ and
+  $p^{-1} \notin \mathbb{N}$ (nor for $h_c$ with $c > 0$).
+  Third, even for geodesic means $\sigma \neq \#_{\alpha}$, full
+  log-majorization $A\,\sigma\,B \preclog A^{\downarrow}\,\sigma\,B^{\downarrow}$
+  fails strictly because $\det(A\,\sigma\,B) > \det(A^{\downarrow}\,\sigma\,B^{\downarrow})$
+  in general, so passing a \emph{non-monotone} doubly concave function $\varphi$
+  through $A\,\sigma\,B$ cannot rely on full log-majorization as in
+  \cite[Proof of Theorem~4.7]{BH2011}. We overcome this by pairing the newly
+  proved bottom-spectrum log-supermajorization (Theorem~\ref{thm:main1}) with
+  universal top-spectrum weak submajorization (Proposition~\ref{prop:weak-sub})
+  and splitting $\varphi$ at its unimodal peak (Lemma~\ref{lem:unimodal-dc}).
+\end{itemize}
+
+\subsection{Main Results}
+\label{subsec:main-results}
+
+\begin{theorem}[Characterization of Bourin-Hiai Log-Supermajorization]
 \label{thm:main1}
 Let $\sigma$ be a Kubo-Ando operator mean with representing function $h$. The
 following five conditions are equivalent:
@@ -227,8 +320,8 @@ following five conditions are equivalent:
 \end{enumerate}
 \end{theorem}
 
-Passing to the adjoint mean $\sigma^*$ immediately yields the exact dual
-characterization for geometrically concave operator means.
+Passing to the adjoint mean $\sigma^*$ yields the exact dual characterization
+for geometrically concave operator means.
 
 \begin{theorem}[Dual Log-Submajorization Characterization]
 \label{thm:main2}
@@ -250,12 +343,6 @@ satisfy
 \]
 \end{theorem}
 
-Because the weighted geometric mean representing function $h(t) = t^{\alpha}$
-($\alpha \in [0, 1]$) is simultaneously geometrically convex and geometrically
-concave, Theorems~\ref{thm:main1} and~\ref{thm:main2} combine immediately to
-strengthen Corollary~3.6 of \cite{BH2011,BH2014} from one-sided to two-sided
-full log-majorization for every weight $\alpha \in [0, 1]$.
-
 \begin{corollary}[Two-Sided Full Log-Majorization for Weighted Geometric Means]
 \label{cor:wgeo}
 For every $n \ge 1$, every $\alpha \in [0, 1]$, and all $A, B \in \Mnp$,
@@ -266,9 +353,8 @@ For every $n \ge 1$, every $\alpha \in [0, 1]$, and all $A, B \in \Mnp$,
 \end{corollary}
 
 Our third main theorem resolves affirmatively Bourin and Hiai's open problem
-following Theorem~4.7 of \cite{BH2011,BH2014} in full generality, without
-assuming monotonicity or differentiability of $\varphi$ and without restricting
-to geodesic means.
+following Theorem~4.7 of \cite{BH2011,BH2014}, without assuming monotonicity or
+differentiability of $\varphi$ and without restricting to geodesic means.
 
 \begin{theorem}[Doubly Concave Anti-Norm Inequalities for All Geometrically Convex Means]
 \label{thm:main3}
@@ -297,24 +383,53 @@ $\Delta_k(X) := \bigl(\prod_{j=1}^k \lambda_{n+1-j}(X)\bigr)^{1/k}$,
 \end{equation}
 \end{theorem}
 
-Theorem~\ref{thm:main3} covers every operator $p$-mean $\sigma_p$ for
-$0 \le p \le 1$ (including all non-geodesic parameters $p \in (0, 1)$ with
-$p^{-1} \notin \mathbb{N}$), every Stolarsky mean $f_{\alpha}$ for
-$1/2 \le \alpha \le 2$ (\cite[Examples~3.11 and~3.12]{BH2011}), and every
-non-geodesic rational mean $h_c$ with $c \in (0, 4]$ below. Furthermore, the
-equivalence (i) $\Leftrightarrow$ (v) in Theorem~\ref{thm:main1} shows that
-geometric convexity of $h$ is sharp for \eqref{eq:thm3-antinorm} to hold across
-all derived anti-norms (taking $\varphi(t) = t$ and $p \downarrow 0$ recovers
-$\det(A\,\sigma\,B)^{1/n} \ge \det(A)^{1/n}\,\sigma\,\det(B)^{1/n}$).
+Combining Theorems~\ref{thm:main1}, \ref{thm:main2}, and~\ref{thm:main3} with
+Proposition~\ref{prop:weak-sub} yields a four-term anti-norm sandwich and a
+complete spectral classification of the two canonical families highlighted in
+\cite[Examples~3.11 and~3.12]{BH2011}.
 
-Finally, to illustrate the exact boundary between geodesic means, geometrically
-convex non-geodesic means, and non-geometrically-convex means, we analyze an
-explicit rational family with an exact closed-form phase transition.
+\begin{corollary}[Anti-Norm Sandwich and Canonical Families]
+\label{cor:sandwich}
+\begin{enumerate}
+\item[\rm(a)] For every geometrically convex Kubo-Ando mean $\sigma$, every
+  derived anti-norm $\anorm{\cdot}$, and all $A, B \in \Mnp$,
+  \begin{equation}
+  \label{eq:four-term}
+    \anorm{A^{\downarrow}\,\sigma\,B^{\uparrow}} \;\ge\;
+    \anorm{A\,\sigma\,B} \;\ge\;
+    \anorm{A^{\downarrow}\,\sigma\,B^{\downarrow}} \;\ge\;
+    \anorm{A}\,\sigma\,\anorm{B}.
+  \end{equation}
+  Moreover, for every Kubo-Ando mean $\sigma$ (geometrically convex or not) and
+  every unitarily invariant norm $\|\cdot\|$,
+  $\|A\,\sigma\,B\| \le \|A^{\downarrow}\,\sigma\,B^{\downarrow}\|$.
+\item[\rm(b)] For the operator $p$-means $\sigma_p$ with representing function
+  $b_p(t) = ((1 + t^p)/2)^{1/p}$ ($p \in [-1, 1] \setminus \{0\}$,
+  $b_0(t) = \sqrt{t}$), direct differentiation gives
+  $\frac{d^2}{dx^2}\log b_p(e^x) = p\,e^{px} / (1 + e^{px})^2$. Hence
+  Theorems~\ref{thm:main1} and~\ref{thm:main3} and \eqref{eq:four-term} hold
+  for $\sigma_p$ if and only if $p \in [0, 1]$, while Theorem~\ref{thm:main2}
+  holds if and only if $p \in [-1, 0]$.
+\item[\rm(c)] For the Stolarsky operator means with representing function
+  $f_{\alpha}(t) = \frac{\alpha - 1}{\alpha}\frac{t^{\alpha} - 1}{t^{\alpha - 1} - 1}$
+  ($\alpha \in [-1, 2]$, where $f_{1/2}(t) = \sqrt{t}$ and
+  $f_1(t) = (t-1)/\log t$ is the logarithmic mean), by
+  \cite[Example~3.12]{BH2011} $f_{\alpha}$ is geometrically convex for
+  $\alpha \in [1/2, 2]$ and geometrically concave for $\alpha \in [-1, 1/2]$,
+  so Theorems~\ref{thm:main1} and~\ref{thm:main3} and \eqref{eq:four-term} hold
+  for all $\alpha \in [1/2, 2]$, while Theorem~\ref{thm:main2} holds for all
+  $\alpha \in [-1, 1/2]$.
+\end{enumerate}
+\end{corollary}
 
-\begin{theorem}[Sharp Non-Geodesic Phase Transition at $c_* = 4$]
+Finally, to exhibit an explicit rational family crossing the exact boundary
+between geometrically convex non-geodesic means and non-geometrically-convex
+means, we prove the following threshold result.
+
+\begin{theorem}[Exact Non-Geodesic Threshold Family at $c_* = 4$]
 \label{thm:phase}
-For each $c \ge 0$, define the symmetric Kubo-Ando operator mean $\sigma_c$
-with rational representing function
+For each real $c \ge 0$, define the symmetric Kubo-Ando operator mean
+$\sigma_c$ with rational representing function
 \begin{equation}
 \label{eq:hc-def}
   h_c(t) \;:=\; \frac{2}{4 + c}\left(1 + t + \frac{c\,t}{t + 1}\right),
@@ -332,12 +447,12 @@ Then:
     \frac{4(1 + c)(\cosh x - 1)^2 + (8c + 16)(\cosh x - 1) + (4 - c)(4 + c)}
          {2(\cosh x + 1)(2\cosh x + 2 + c)^2}.
   \end{equation}
-\item[\rm(c)] For every $c \in [0, 4]$, $h_c$ is geometrically convex, so
+\item[\rm(c)] For every real $c \in [0, 4]$, $h_c$ is geometrically convex, so
   Theorems~\ref{thm:main1} and~\ref{thm:main3} hold for $\sigma_c$ in every
   dimension $n \ge 1$.
-\item[\rm(d)] For every $c > 4$, $h_c$ fails geometric convexity
-  ($g_c''(0) = (4 - c)/(4(4 + c)) < 0$). Setting $r := (c - 2)/2 > 1$ and, in
-  every dimension $n \ge 2$,
+\item[\rm(d)] For every real $c > 4$, $h_c$ fails geometric convexity
+  ($g_c''(0) = (4 - c)/(4(4 + c)) < 0$). Setting $r := (c - 2)/2 > 1$ (which is
+  rational whenever $c \in \mathbb{Q}$) and, in every dimension $n \ge 2$,
   \[
     A_n := \diag(r, 1, \dots, 1), \quad
     B_n := \diag(r, 1, \dots, 1), \quad
@@ -358,26 +473,11 @@ Then:
 \end{enumerate}
 \end{theorem}
 
-The key insight unifying all proofs is a three-ingredient mechanism:
-(1) a completely elementary \emph{Transverse Flag Selection Lemma} (Lemma~\ref{lem:flag})
-whose codimension pairs are Poincar\'e-dual in $\operatorname{Gr}(k, n)$,
-combined with compression via Kubo-Ando's transformer inequality and
-Gel'fand-Naimark/Karamata log-majorization on $k \times k$ determinants;
-(2) duality via the adjoint mean $\sigma^*$ together with Cauchy interlacing
-for the right inequality of \eqref{eq:bh-conj}; and
-(3) combining log-supermajorization on the bottom spectrum with universal weak
-submajorization $A\,\sigma\,B \prec_w A^{\downarrow}\,\sigma\,B^{\downarrow}$
-on the top spectrum (Proposition~\ref{prop:weak-sub}), which allows any
-unimodal doubly concave function $\varphi$ to be split cleanly at its peak
-$t_*$ without assuming monotonicity.
-
 \section{Preliminaries and Key Structural Lemmas}
 \label{sec:prelim}
 
-We begin with an elementary, self-contained subspace selection lemma that plays
-the geometric role of Wielandt's minimax principle in both our proof of
-Theorem~\ref{thm:main1} and our self-contained proof of Gel'fand-Naimark
-log-majorization.
+We begin with an elementary, self-contained subspace selection lemma whose
+codimension pairs are Poincar\'e-dual in the Grassmannian $\operatorname{Gr}(k, n)$.
 
 \begin{lemma}[Transverse Flag Selection Lemma]
 \label{lem:flag}
@@ -480,14 +580,13 @@ Since the Stiefel manifold $\{W \in \mathbb{C}^{n \times k} : W^* W = I_k\}$ is
 compact, passing to a convergent subsequence $U_{m_j} \to U$ with $U^* U = I_k$
 yields \eqref{eq:flag-eigs} by continuity of eigenvalues (as $Q_{m_j} \to I_n$),
 and \eqref{eq:flag-dims} follows by upper semicontinuity of intersection
-dimensions (taking orthonormal bases of $V_{m_j} \cap E_r$ and
-$V_{m_j} \cap F_r^{(m_j)}$ and passing to a further subsequence).
+dimensions.
 \end{proof}
 
-Next we record the $k \times k$ determinant inequality for geometrically convex
-and geometrically concave Kubo-Ando means, including a short self-contained
-derivation of the required Gel'fand-Naimark log-majorization via
-Lemma~\ref{lem:flag}.
+Next we establish the two-sided $k \times k$ determinant inequality for
+geometrically convex and geometrically concave Kubo-Ando means, including a
+complete self-contained proof of the Gel'fand-Naimark lower log-majorization
+via Lemma~\ref{lem:flag} and Choi's inequality.
 
 \begin{lemma}[Two-Sided Determinant Inequality]
 \label{lem:det}
@@ -525,13 +624,14 @@ eigenvalues $p_1 \ge \dots \ge p_k > 0$ and $q_1 \ge \dots \ge q_k > 0$,
   \log \lambda(P^{1/2} Q P^{1/2}) \;\prec\;
   \log\bigl(p^{\downarrow} \circ q^{\downarrow}\bigr),
 \end{equation}
-where $\circ$ denotes entrywise product. Indeed, equality of total sums in
-\eqref{eq:gn-horn} is $\log\det(P^{1/2} Q P^{1/2}) = \log\det(P) + \log\det(Q)$.
-For $1 \le m \le k-1$, the right majorization follows from submultiplicativity
-on exterior powers:
+where $\circ$ denotes entrywise product. For completeness, we verify
+\eqref{eq:gn-horn} directly: equality of total sums is
+$\log\det(P^{1/2} Q P^{1/2}) = \log\det(P) + \log\det(Q)$, and for
+$1 \le m \le k-1$ the right majorization follows from submultiplicativity on
+exterior powers,
 $\prod_{r=1}^m \lambda_r(P^{1/2} Q P^{1/2}) = \|\Lambda^m(P^{1/2} Q^{1/2})\|^2 \le \|\Lambda^m P^{1/2}\|^2 \|\Lambda^m Q^{1/2}\|^2 = \prod_{r=1}^m p_r q_r$.
-For the left majorization, given any $m$-subset
-$S = \{j_1 < \dots < j_m\} \subset \{1, \dots, k\}$ and any full-column-rank
+For the left majorization, fix any $m$-subset
+$S = \{j_1 < \dots < j_m\} \subset \{1, \dots, k\}$. For any full-column-rank
 $U \in \mathbb{C}^{k \times m}$, setting $W := P^{-1/2} U$ and
 $\widetilde{W} := W(W^* W)^{-1/2}$ ($\widetilde{W}^* \widetilde{W} = I_m$)
 gives
@@ -541,11 +641,34 @@ gives
   \;=\; \det\bigl(\widetilde{W}^* (P^{1/2} Q P^{1/2}) \widetilde{W}\bigr)
   \;\le\; \prod_{r=1}^m \lambda_r(P^{1/2} Q P^{1/2}).
 \]
-Applying Lemma~\ref{lem:flag} to the pair $(P^{-1}, Q^{-1})$ (with reversed
-spectral ordering) yields an isometry $U \in \mathbb{C}^{k \times m}$ with
-$\lambda_r(U^* Q U) \ge q_{j_r}$ and
-$\lambda_{m+1-r}(U^* P^{-1} U) \le p_{k+1-j_r}^{-1}$ for $r = 1, \dots, m$,
-whence $\prod_{r=1}^m p_{k+1-j_r} q_{j_r} \le \prod_{r=1}^m \lambda_r(P^{1/2} Q P^{1/2})$,
+Now note that the decreasingly ordered eigenvalues of $Q^{-1}$ and $P^{-1}$ are
+$\tilde{a}_s := q_{k+1-s}^{-1}$ and $\tilde{b}_s := p_{k+1-s}^{-1}$
+($s = 1, \dots, k$). Set $i_r := k + 1 - j_{m+1-r}$ for $r = 1, \dots, m$, so
+$1 \le i_1 < \dots < i_m \le k$. Applying Lemma~\ref{lem:flag} to the pair
+$(Q^{-1}, P^{-1})$ with index set $\{i_1, \dots, i_m\}$ produces an isometry
+$U \in \mathbb{C}^{k \times m}$ ($U^* U = I_m$) satisfying
+\[
+  \lambda_r(U^* Q^{-1} U) \;\le\; \tilde{a}_{i_r} \;=\; q_{j_{m+1-r}}^{-1},
+  \qquad
+  \lambda_{m+1-r}(U^* P^{-1} U) \;\le\; \tilde{b}_{k+1-i_r} \;=\; p_{k+1-j_{m+1-r}}^{-1}
+\]
+for $r = 1, \dots, m$. Since $t \mapsto t^{-1}$ is operator convex on
+$(0, \infty)$, Choi's inequality for the isometry $U$ gives
+$(U^* Q U)^{-1} \le U^* Q^{-1} U$, hence
+\[
+  \det(U^* Q U)^{-1} \;=\; \det\bigl((U^* Q U)^{-1}\bigr)
+  \;\le\; \det(U^* Q^{-1} U)
+  \;=\; \prod_{r=1}^m \lambda_r(U^* Q^{-1} U)
+  \;\le\; \prod_{r=1}^m q_{j_r}^{-1},
+\]
+so $\det(U^* Q U) \ge \prod_{r=1}^m q_{j_r}$. Meanwhile,
+$\det(U^* P^{-1} U) = \prod_{r=1}^m \lambda_{m+1-r}(U^* P^{-1} U)
+\le \prod_{r=1}^m p_{k+1-j_r}^{-1}$. Dividing these two bounds gives
+\[
+  \prod_{r=1}^m p_{k+1-j_r} q_{j_r}
+  \;\le\; \frac{\det(U^* Q U)}{\det(U^* P^{-1} U)}
+  \;\le\; \prod_{r=1}^m \lambda_r(P^{1/2} Q P^{1/2}),
+\]
 proving \eqref{eq:gn-horn}.
 
 Now apply \eqref{eq:gn-horn} to $P := X^{-1}$ (eigenvalues
@@ -572,9 +695,9 @@ When $h$ is geometrically concave, $-g$ is convex, reversing the inequalities
 to give \eqref{eq:det-gcc}.
 \end{proof}
 
-We also need the following universal weak submajorization inequality for all
-Kubo-Ando means, which supplies the upper-spectrum control needed for
-non-monotone doubly concave functions in Theorem~\ref{thm:main3}.
+We next prove universal weak submajorization for all Kubo-Ando means, which
+supplies the upper-spectrum control needed for non-monotone doubly concave
+functions in Theorem~\ref{thm:main3}.
 
 \begin{proposition}[Universal Weak Submajorization for Kubo-Ando Means]
 \label{prop:weak-sub}
@@ -759,8 +882,10 @@ has determinant $r\,h(c/r)\,h(rc)$.
 \end{itemize}
 For any $s, t > 0$ with $s < t$, setting $c := \sqrt{st}$ and
 $r := \sqrt{t/s} > 1$ gives $c/r = s$ and $rc = t$, hence
-$h(s) h(t) \ge h(\sqrt{st})^2$. Thus $h$ is geometrically convex on
-$(0, \infty)$.
+$h(\sqrt{st})^2 \le h(s) h(t)$. Since $h$ is operator monotone, it is
+continuous (in fact real-analytic) on $(0, \infty)$, so $g(x) = \log h(e^x)$ is
+continuous and midpoint-convex on $\mathbb{R}$, hence convex on $\mathbb{R}$.
+Thus $h$ is geometrically convex on $(0, \infty)$.
 
 \medskip
 \noindent\textbf{(ii) $\Rightarrow$ (v) and (v) $\Rightarrow$ (i).}
@@ -781,7 +906,8 @@ the pair $(A, B_{\mathrm{sw}})$ above gives
 $\det(A)^{1/2} = \sqrt{r}$, $\det(B_{\mathrm{sw}})^{1/2} = c\sqrt{r}$,
 $\det(A)^{1/2}\,\sigma\,\det(B_{\mathrm{sw}})^{1/2} = \sqrt{r}\,h(c)$, and
 $\det(A\,\sigma\,B_{\mathrm{sw}})^{1/2} = \sqrt{r\,h(c/r)\,h(rc)}$, so (v)
-again forces $h(c/r)\,h(rc) \ge h(c)^2$ for all $c > 0, r > 1$, hence (i).
+again forces $h(c/r)\,h(rc) \ge h(c)^2$ for all $c > 0, r > 1$, and continuity
+of $h$ implies (i).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main2}]
@@ -806,13 +932,13 @@ $\|U^p\| \le \|V^p\|$ for every unitarily invariant norm $\|\cdot\|$.
 
 \begin{proof}[Proof of Corollary~\ref{cor:wgeo}]
 For $\sigma = \#_{\alpha}$ ($\alpha \in [0, 1]$), the representing function
-$h(t) = t^{\alpha}$ is both geometrically convex and geometrically concave, so
-Theorems~\ref{thm:main1} and~\ref{thm:main2} yield both
-$A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow} \precwlog A\,\#_{\alpha}\,B \precwlog A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow}$
-and
-$A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow} \precsublog A\,\#_{\alpha}\,B \precsublog A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow}$.
-Since $\det(A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow}) = \det(A)^{1-\alpha}\det(B)^{\alpha} = \det(A\,\#_{\alpha}\,B) = \det(A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow})$,
-full two-sided log-majorization follows.
+$h(t) = t^{\alpha}$ is geometrically concave, so Theorem~\ref{thm:main2} gives
+$A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow} \precsublog A\,\#_{\alpha}\,B \precsublog A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow}$
+for all $A, B \in \Mnp$. Moreover, for $A, B \in \Mnpp$ we have
+$\det(A^{\downarrow}\,\#_{\alpha}\,B^{\uparrow}) = \det(A)^{1-\alpha}\det(B)^{\alpha} = \det(A\,\#_{\alpha}\,B) = \det(A^{\downarrow}\,\#_{\alpha}\,B^{\downarrow})$,
+and this determinant identity extends to all $A, B \in \Mnp$ by downward
+continuity applied to $A + \varepsilon I, B + \varepsilon I$ ($\varepsilon \downarrow 0$).
+Hence full two-sided log-majorization holds on all of $\Mnp$.
 \end{proof}
 
 \section{Proof of the Doubly Concave Anti-Norm Theorem}
@@ -837,9 +963,10 @@ Then for all $a, b \in \Omega$,
 \end{lemma}
 
 \begin{proof}
-If $\varphi \equiv 0$ or $a = b$, \eqref{eq:scalar-dc} is trivial. By
-continuity of $\varphi$ on $\Omega$ and joint continuity of $(u, v) \mapsto u\,\sigma\,v$
-on $[0, \infty)^2$ (with boundary extensions $u\,\sigma\,0 = h(0^+) u$ and
+If $\varphi \equiv 0$ or $a = b$ (in particular if $\Omega$ is a singleton),
+\eqref{eq:scalar-dc} is trivial. By continuity of $\varphi$ on $\Omega$ and
+joint continuity of $(u, v) \mapsto u\,\sigma\,v$ on $[0, \infty)^2$ (with
+boundary extensions $u\,\sigma\,0 = h(0^+) u$ and
 $0\,\sigma\,v = \tilde{h}(0^+) v$, where $\tilde{h}(s) := s h(1/s)$), it
 suffices to assume $a, b \in \operatorname{int}(\Omega) \subset (0, \infty)$.
 Since $\varphi$ is concave, nonnegative, and not identically zero,
@@ -974,7 +1101,7 @@ which is \eqref{eq:diag-mink}.
 
 \begin{lemma}[Unimodal Doubly Concave Log-Supermajorization]
 \label{lem:unimodal-dc}
-Let $\Omega \subset [0, \infty)$ be an interval and let
+Let $\Omega \subset [0, \infty)$ be an interval with nonempty interior, and let
 $\varphi : \Omega \to [0, \infty)$ be doubly concave with $\varphi > 0$ on
 $\operatorname{int}(\Omega)$. Suppose $x = (x_1, \dots, x_n)$ and
 $y = (y_1, \dots, y_n)$ are nonincreasing vectors in $\operatorname{int}(\Omega)^n$
@@ -996,19 +1123,32 @@ rearrangements satisfy
 \end{lemma}
 
 \begin{proof}
-Since $\varphi$ is concave on $\operatorname{int}(\Omega)$, it is unimodal:
-there exists $t_* \in [\inf \Omega, \sup \Omega]$ such that $\varphi$ is
-nondecreasing on $\operatorname{int}(\Omega) \cap (0, t_*]$ and nonincreasing
-on $\operatorname{int}(\Omega) \cap [t_*, \infty)$.
+Since $\varphi$ is concave on $\operatorname{int}(\Omega)$, there exists
+$t_* \in [\inf \Omega, \sup \Omega]$ such that $\varphi$ is nondecreasing on
+$\operatorname{int}(\Omega) \cap (0, t_*]$ and nonincreasing on
+$\operatorname{int}(\Omega) \cap [t_*, \infty)$.
 
-Fix $k \in \{1, \dots, n\}$. Because $x_1 \ge \dots \ge x_n$ and $\varphi$ is
-unimodal, the $k$ smallest values of $(\varphi(x_1), \dots, \varphi(x_n))$ can
-be indexed by a disjoint union $\{1, \dots, p\} \cup \{n - q + 1, \dots, n\}$
-with $p, q \ge 0$, $p + q = k$, such that $x_1 \ge \dots \ge x_p \ge t_*$ (when
-$p \ge 1$) and $t_* \ge x_{n-q+1} \ge \dots \ge x_n$ (when $q \ge 1$). Note
-that if $\varphi$ is nondecreasing on all of $\operatorname{int}(\Omega)$,
-then $p = 0, q = k$; if $\varphi$ is nonincreasing on all of
-$\operatorname{int}(\Omega)$, then $p = k, q = 0$.
+Fix $k \in \{1, \dots, n\}$. We first construct a disjoint prefix and suffix
+realizing the $k$ smallest values of $(\varphi(x_1), \dots, \varphi(x_n))$,
+even in the presence of ties or flat plateaus near $t_*$. Initialize
+$l := 1$ and $r := n$, and repeat $k$ times: since $x_l \ge x_i \ge x_r$ for
+all $l \le i \le r$, concavity of $\varphi$ gives
+$\varphi(x_i) \ge \min(\varphi(x_l), \varphi(x_r))$ for every $l \le i \le r$.
+\begin{itemize}
+\item If $x_l \le t_*$, then all $x_i$ ($l \le i \le r$) lie in $(0, t_*]$
+  where $\varphi$ is nondecreasing, so $\varphi(x_r)$ attains the minimum over
+  $\{l, \dots, r\}$; we select $r$ and decrement $r$.
+\item If $x_r \ge t_*$, then all $x_i$ ($l \le i \le r$) lie in $[t_*, \infty)$
+  where $\varphi$ is nonincreasing, so $\varphi(x_l)$ attains the minimum over
+  $\{l, \dots, r\}$; we select $l$ and increment $l$.
+\item If $x_l > t_* > x_r$, we select $l$ (and increment $l$) if
+  $\varphi(x_l) \le \varphi(x_r)$, and otherwise select $r$ (and decrement $r$).
+\end{itemize}
+After $k$ steps, the selected indices form a disjoint union
+$\{1, \dots, p\} \cup \{n - q + 1, \dots, n\}$ ($p, q \ge 0$, $p + q = k$)
+realizing the $k$ smallest entries of $\varphi(x)$, with
+$x_1 \ge \dots \ge x_p \ge t_*$ whenever $p \ge 1$ and
+$t_* \ge x_{n-q+1} \ge \dots \ge x_n$ whenever $q \ge 1$.
 
 \smallskip
 \noindent\emph{Step 1 (Right branch, $p \ge 1$).} Here $t_* < \sup \Omega$.
@@ -1093,11 +1233,13 @@ $\varphi(y)$ is at least the product of its $k$ smallest entries.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main3}]
-If $\varphi \equiv 0$, both \eqref{eq:thm3-logsuper} and
-\eqref{eq:thm3-antinorm} hold trivially as $0 = 0$. Assume therefore that
-$\varphi$ is not identically zero, so $\varphi > 0$ on $\operatorname{int}(\Omega)$.
-Note first that for any $A, B \in \Mn\{\Omega\}$, monotonicity and
-idempotence of $\sigma$ guarantee
+If $\Omega = \{t_0\}$ is a singleton, then $A = B = A\,\sigma\,B = t_0 I$, and
+both \eqref{eq:thm3-logsuper} and \eqref{eq:thm3-antinorm} hold with equality.
+Assume henceforth that $\operatorname{int}(\Omega) \neq \emptyset$. If
+$\varphi \equiv 0$, both \eqref{eq:thm3-logsuper} and \eqref{eq:thm3-antinorm}
+hold trivially as $0 = 0$; assume therefore that $\varphi$ is not identically
+zero, so $\varphi > 0$ on $\operatorname{int}(\Omega)$. Note that for any
+$A, B \in \Mn\{\Omega\}$, monotonicity and idempotence of $\sigma$ guarantee
 $\min(\lambda_n(A), \lambda_n(B)) I \le A\,\sigma\,B \le \max(\lambda_1(A), \lambda_1(B)) I$,
 so $A\,\sigma\,B \in \Mn\{\Omega\}$ and $A^{\downarrow}\,\sigma\,B^{\downarrow} \in \Mn\{\Omega\}$.
 
@@ -1142,9 +1284,9 @@ $\varphi(\lambda(B))$, we obtain
   continuity of $(u, v) \mapsto u\,\sigma\,v$ on $[0, \infty)^2$.
 \item If $0 \in \Omega$, we avoid non-monotone perturbations near $0$ by a
   two-step approximation. Fix $r \in (0, 1)$ and set $A_r := r A$,
-  $B_r := r B$. Because $0 \in \Omega$ is convex,
-  $\spec(A_r), \spec(B_r) \subset [0, r \sup \Omega]$ lie strictly below
-  $\sup \Omega$ (if $\sup \Omega < \infty$). Choose
+  $B_r := r B$. Because $0 \in \Omega$ and $\Omega$ is an interval with
+  nonempty interior, $\spec(A_r), \spec(B_r) \subset [0, r \sup \Omega]$ lie
+  strictly below $\sup \Omega$ (when $\sup \Omega < \infty$). Choose
   $\varepsilon_0 > 0$ such that
   $r \sup \Omega + \varepsilon_0 < \sup \Omega$ (or any $\varepsilon_0 > 0$ if
   $\sup \Omega = \infty$). For every $\varepsilon \in (0, \varepsilon_0)$,
@@ -1170,7 +1312,23 @@ for $p > 0$ and let $p \downarrow 0$, using
 $\lim_{p \downarrow 0} \|X\|_{!;\,k,p} = \Delta_k(X)$.
 \end{proof}
 
-\section{Sharp Non-Geodesic Phase Transition and Fixed-Exponent Comparison}
+\begin{proof}[Proof of Corollary~\ref{cor:sandwich}]
+In (a), Theorem~\ref{thm:main1} gives
+$A^{\downarrow}\,\sigma\,B^{\uparrow} \precwlog A\,\sigma\,B \precwlog A^{\downarrow}\,\sigma\,B^{\downarrow}$,
+so \cite[Lemma~4.10]{BH2011} gives the first two inequalities of
+\eqref{eq:four-term}; the third follows from Lemma~\ref{lem:diag-mink} (passing
+to $\Mnp$ by downward continuity $\varepsilon \downarrow 0$). For any
+Kubo-Ando mean $\sigma$, Proposition~\ref{prop:weak-sub} gives
+$A\,\sigma\,B \prec_w A^{\downarrow}\,\sigma\,B^{\downarrow}$, which implies
+$\|A\,\sigma\,B\| \le \|A^{\downarrow}\,\sigma\,B^{\downarrow}\|$ for every
+unitarily invariant norm $\|\cdot\|$ by Fan's dominance theorem. Parts (b) and
+(c) follow immediately from Theorems~\ref{thm:main1}, \ref{thm:main2},
+and~\ref{thm:main3} together with the curvature sign of $b_p$ (explicitly
+$\frac{d^2}{dx^2}\log b_p(e^x) = p\,e^{px} / (1 + e^{px})^2$ for $p \neq 0$,
+and $0$ for $p = 0$) and \cite[Example~3.12]{BH2011} for $f_{\alpha}$.
+\end{proof}
+
+\section{Sharp Non-Geodesic Threshold and Fixed-Exponent Comparison}
 \label{sec:phase}
 
 \begin{proof}[Proof of Theorem~\ref{thm:phase}]
@@ -1205,8 +1363,8 @@ differentiation yields
   \;=\; \frac{4(u+1)\bigl((2+c)u + 2\bigr) - (2u + 2 + c)^2}{2(u+1)(2u + 2 + c)^2}.
 \]
 Expanding and regrouping in powers of $(u - 1)$ gives the exact polynomial
-identity (formally verified in Lean~4 as \texttt{curv\_num\_identity} and
-\texttt{curv\_num\_rat\_identity}):
+identity (formally verified over $\mathbb{Z}$ and $\mathbb{Q}$ in Lean~4 as
+\texttt{curv\_num\_identity} and \texttt{curv\_num\_rat\_identity}):
 \[
   4(u+1)\bigl((2+c)u + 2\bigr) - (2u + 2 + c)^2
   \;=\; 4(1 + c)(u - 1)^2 + (8c + 16)(u - 1) + (4 - c)(4 + c),
@@ -1214,22 +1372,22 @@ identity (formally verified in Lean~4 as \texttt{curv\_num\_identity} and
 establishing \eqref{eq:curv-id}.
 
 \smallskip
-\noindent\textbf{(c)} For $c \in [0, 4]$ and every $x \in \mathbb{R}$, we have
-$u - 1 = \cosh x - 1 \ge 0$, $1 + c > 0$, $8c + 16 > 0$, and
+\noindent\textbf{(c)} For every real $c \in [0, 4]$ and every $x \in \mathbb{R}$,
+we have $u - 1 = \cosh x - 1 \ge 0$, $1 + c > 0$, $8c + 16 > 0$, and
 $(4 - c)(4 + c) \ge 0$, so $g_c''(x) \ge 0$ everywhere on $\mathbb{R}$. Hence
 $h_c$ is geometrically convex, and Theorems~\ref{thm:main1} and~\ref{thm:main3}
 apply in every dimension $n \ge 1$.
 
 \smallskip
-\noindent\textbf{(d)} For any $c > 4$, evaluating \eqref{eq:curv-id} at $x = 0$
-gives $g_c''(0) = (4 - c)/(4(4 + c)) < 0$. Setting $r := (c - 2)/2 > 1$, we
-have $1 + r = c/2$ and $c\,r/(r + 1) = c - 2$, so
+\noindent\textbf{(d)} For any real $c > 4$, evaluating \eqref{eq:curv-id} at
+$x = 0$ gives $g_c''(0) = (4 - c)/(4(4 + c)) < 0$. Setting $r := (c - 2)/2 > 1$,
+we have $1 + r = c/2$ and $c\,r/(r + 1) = c - 2$, so
 \[
   h_c(r) \;=\; \frac{3c - 4}{c + 4},
   \qquad
   h_c(1/r) \;=\; \frac{2(3c - 4)}{(c - 2)(c + 4)}.
 \]
-The exact cubic identity (formally verified in Lean~4 as
+The exact cubic identity (formally verified over $\mathbb{Z}$ in Lean~4 as
 \texttt{hc\_cubic\_witness\_identity})
 \[
   2(3c - 4)^2 - (c - 2)(c + 4)^2 \;=\; -(c - 4)^3
@@ -1241,10 +1399,13 @@ gives
 For every $n \ge 2$, the diagonal matrices $A_n, B_n, \widetilde{B}_n$ satisfy
 $\det(A_n^{\downarrow}\,\sigma_c\,B_n^{\downarrow}) = r \cdot 1^{n-1} = r$ and
 $\det(A_n^{\downarrow}\,\sigma_c\,B_n^{\uparrow}) = r\,h_c(1/r)\,h_c(r)$,
-yielding \eqref{eq:hc-deficit}. Since
-$A_n\,\sigma_c\,B_n = A_n^{\downarrow}\,\sigma_c\,B_n^{\downarrow}$ while
-$A_n\,\sigma_c\,\widetilde{B}_n = A_n^{\downarrow}\,\sigma_c\,\widetilde{B}_n^{\uparrow}$,
-the pair $(A_n, B_n)$ violates the left inequality of \eqref{eq:bh-conj} at
+yielding \eqref{eq:hc-deficit}. Note that
+$A_n\,\sigma_c\,B_n = A_n^{\downarrow}\,\sigma_c\,B_n^{\downarrow}$, while
+$A_n\,\sigma_c\,\widetilde{B}_n = \diag(r\,h_c(1/r),\, h_c(r),\, 1, \dots, 1)$
+is unitarily similar (by swapping diagonal coordinates $2$ and $n$) to
+$A_n^{\downarrow}\,\sigma_c\,\widetilde{B}_n^{\uparrow} = \diag(r\,h_c(1/r),\, 1, \dots, 1,\, h_c(r))$,
+so both have identical eigenvalues and determinant $r\,h_c(1/r)\,h_c(r)$.
+Therefore $(A_n, B_n)$ violates the left inequality of \eqref{eq:bh-conj} at
 $k = n$, while $(A_n, \widetilde{B}_n)$ violates both the right inequality of
 \eqref{eq:bh-conj} at $k = n$ and the determinantal Minkowski inequality
 $\det(A_n\,\sigma_c\,\widetilde{B}_n)^{1/n} \ge \det(A_n)^{1/n}\,\sigma_c\,\det(\widetilde{B}_n)^{1/n}$
@@ -1253,40 +1414,40 @@ $\det(A_n\,\sigma_c\,\widetilde{B}_n)^{1/n} \ge \det(A_n)^{1/n}\,\sigma_c\,\det(
 
 \begin{remark}[All Derived Anti-Norms versus a Single Fixed Schatten Anti-Norm]
 \label{rem:fixed-p}
-In Lemma~\ref{lem:diag-mink}, the exact concavity criterion for
-$\psi_p(r) = h(r^{-1/p})^{-p}$ on $(0, \infty)$ is
+In Lemma~\ref{lem:diag-mink}, concavity of $\psi_p(r) = h(r^{-1/p})^{-p}$ on
+$(0, \infty)$ is characterized by
 \begin{equation}
 \label{eq:fixed-p-cond}
   g''(x) \;\ge\; -p\,g'(x)\bigl(1 - g'(x)\bigr)
-  \qquad \forall x \in \mathbb{R}.
+  \qquad \forall x \in \mathbb{R},
 \end{equation}
-While geometric convexity ($g''(x) \ge 0$) is both sufficient for all $p > 0$
-and necessary for \eqref{eq:thm3-antinorm} to hold simultaneously for all
-derived anti-norms (as $p \downarrow 0$ recovers $\det^{1/n}$), a \emph{single}
-fixed Schatten derived anti-norm $\|X\|_{-p} := (\Tr X^{-p})^{-1/p}$ ($p > 0$)
-has a strictly looser diagonal concavity threshold. For the family $h_c$ at
-$x = 0$, $g_c'(0) = 1/2$ and $g_c''(0) = (4 - c)/(4(4 + c))$, so
-\eqref{eq:fixed-p-cond} at $x = 0$ becomes
-$c(1 - p) \le 4(1 + p)$. For $p \in (0, 1)$, this yields the $p$-dependent
-ceiling $c \le 4(1 + p)/(1 - p)$, which approaches $c_* = 4$ precisely in the
-determinant limit $p \downarrow 0$ (for example, at $p = 1/2$ the ceiling is
-$c = 12$, so $c = 5$ satisfies $\psi_{1/2}''(1) < 0$ whereas $c = 13$ violates
-it). In contrast, for $p \ge 1$, even the harmonic mean ($c \to \infty$)
-satisfies \eqref{eq:fixed-p-cond} identically because
-$g_{\mathrm{harm}}''(x) = -g_{\mathrm{harm}}'(x)(1 - g_{\mathrm{harm}}'(x))$.
-Note that the non-commuting matrix step
+which is sufficient for the diagonal inequality \eqref{eq:diag-mink} across all
+symmetric gauge functions $\Phi$ (and necessary and sufficient for
+superadditivity of $F_p$ on diagonal matrices for the Schatten anti-norm
+$\|X\|_{-p} := (\Tr X^{-p})^{-1/p}$). While geometric convexity ($g''(x) \ge 0$)
+is necessary for \eqref{eq:thm3-antinorm} to hold simultaneously across all
+derived anti-norms (since $p \downarrow 0$ recovers $\det^{1/n}$), evaluating
+\eqref{eq:fixed-p-cond} for $h_c$ at $x = 0$ (where $g_c'(0) = 1/2$ and
+$g_c''(0) = (4 - c)/(4(4 + c))$) yields the necessary condition
+$c(1 - p) \le 4(1 + p)$ for concavity of $\psi_p$ when $p \in (0, 1)$, whose
+upper bound $4(1 + p)/(1 - p)$ converges to $c_* = 4$ as $p \downarrow 0$ (for
+example, at $p = 1/2$ one has $\psi_{1/2}''(1) < 0$ at $c = 5$ and
+$\psi_{1/2}''(1) > 0$ at $c = 13$). In contrast, for $p \ge 1$, even the
+harmonic mean ($c \to \infty$) satisfies \eqref{eq:fixed-p-cond} identically
+because $g_{\mathrm{harm}}''(x) = -g_{\mathrm{harm}}'(x)(1 - g_{\mathrm{harm}}'(x))$.
+Note that the non-commuting log-supermajorization step
 $A\,\sigma\,B \precwlog A^{\downarrow}\,\sigma\,B^{\downarrow}$ still requires
 $c \le 4$ by Theorem~\ref{thm:main1}.
 \end{remark}
 
-\section{Multi-Layer Verification and Honest Lean~4 Formalization Scope}
+\section{Multi-Layer Verification and Honest Lean~4 Scope}
 \label{sec:verify}
 
 All algebraic identities, explicit rational witnesses, and non-commuting
 numerical benchmarks accompanying this paper are publicly available under the
 MIT license at
 \url{https://github.com/lluiseriksson/bourin-hiai-log-supermajorization}
-with continuous integration covering four independent verification layers:
+with continuous integration covering four verification layers:
 \begin{enumerate}
 \item \textbf{Zero-float exact-$\mathbb{Q}$ and 50-digit FLINT-Arb certification}
   (\texttt{verify\_zero\_float.py} in \texttt{verify/}): audited by an
@@ -1324,38 +1485,40 @@ with continuous integration covering four independent verification layers:
   the core axioms $\{\texttt{propext}, \texttt{Quot.sound}\}$.
 \end{enumerate}
 
-To ensure complete transparency between the paper and the Lean formalization,
-Table~\ref{tab:lean-scope} records the exact mapping between paper results and
-machine-checked Lean~4 declarations. All analytic and spectral steps (the
-L\"owner-Pick integral representation \eqref{eq:ka-rep}, Kubo-Ando transformer
-inequality, Cauchy interlacing, Stiefel compactness, Gel'fand-Naimark
-log-majorization, Karamata/Weyl-Tomi\'c inequalities, and downward-continuity
-limits) are proved in full mathematical detail in Sections~\ref{sec:prelim}
-to~\ref{sec:phase} and cross-checked computationally in Layers~1 to~3; the
-Lean~4 module formally certifies the universal algebraic, rational
-phase-transition, flag-dimension, partial-sum clipping, and derivative-sign
-backbone.
+To state the formalization boundary with complete precision,
+Table~\ref{tab:lean-scope} maps each machine-checked Lean~4 declaration to the
+exact scalar, rational, or combinatorial component of the paper it certifies.
+All real-variable and matrix-analytic arguments (including the real-$c$ case of
+Theorem~\ref{thm:phase}, the L\"owner-Pick representation \eqref{eq:ka-rep},
+the Kubo-Ando transformer inequality, Cauchy interlacing, Stiefel compactness,
+Gel'fand-Naimark log-majorization, Karamata/Weyl-Tomi\'c inequalities, and
+downward-continuity limits) are proved mathematically in
+Sections~\ref{sec:prelim} to~\ref{sec:phase} and are not formalized in Lean~4;
+the Lean~4 module formally verifies the universal scalar polynomial identities,
+rational phase-transition witnesses ($c \in \mathbb{Q}$), flag-dimension bounds,
+discrete list-clipping inequalities, and cleared-denominator derivative signs.
 
 \begin{table}[htbp]
 \centering
-\caption{Exact correspondence between paper results and pure \texttt{Init}-only
-Lean~4.36.0 declarations in \texttt{lean/BourinHiaiCert.lean} (audited by
-\texttt{lean/AuditAxioms.lean}; all axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\caption{Exact scope correspondence between paper components and pure
+\texttt{Init}-only Lean~4.36.0 declarations in \texttt{lean/BourinHiaiCert.lean}
+(audited by \texttt{lean/AuditAxioms.lean}; all axioms
+$\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
 \label{tab:lean-scope}
 \footnotesize
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{3.9cm} @{}}
 \toprule
-Paper Result & Lean~4 Declaration(s) & Audited Axioms \\
+Paper Component (Scalar / Combinatorial) & Lean~4 Declaration(s) & Audited Axioms \\
 \midrule
 Lemma~\ref{lem:flag}: Poincar\'e-dual flag dimension sums $(n-i+1)+i = n+1$ and $(n-i_m+1)+i_{m-1} \le n$ &
 \texttt{flag\_dim\_sum}, \texttt{flag\_transverse\_disjoint} &
 $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \addlinespace
-Lemma~\ref{lem:diag-mink}: cleared-denominator concavity sign $g'(g'-1) - g''/p \le 0$ for all $g' \in [0,1]$, $g'' \ge 0$, $p > 0$ &
+Lemma~\ref{lem:diag-mink}: cleared-denominator concavity sign $g'(g'-1) - g''/p \le 0$ for all rational $g' \in [0,1]$, $g'' \ge 0$, $p > 0$ &
 \texttt{diag\_psi\_second\_deriv\_nonpos} &
 $\{\texttt{propext}\}$ \\
 \addlinespace
-Lemma~\ref{lem:unimodal-dc}: unimodal prefix-sum monotonicity and zero-clipping dominance for arbitrary lists &
+Lemma~\ref{lem:unimodal-dc}: unimodal prefix-sum monotonicity and zero-clipping dominance for arbitrary integer lists &
 \texttt{prefixSum\_mono\_of\_nonneg}, \texttt{prefixSum\_clip\_eq\_of\_head\_nonpos}, \texttt{unimodal\_clip\_partial\_sums}, \texttt{unimodal\_clip\_ge\_full} &
 $\{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \addlinespace
@@ -1417,7 +1580,7 @@ are:
   n = 4: &\quad a = (9/10, 3/5, 3/10, 1/10),\; b = (4/5, 7/10, 2/5, 1/5).
 \end{align*}
 
-\subsection{Exact Rational Phase-Transition Witnesses}
+\subsection{Exact Rational Threshold Witnesses}
 
 Table~\ref{tab:rational-witnesses} lists exact rational values of
 \eqref{eq:hc-deficit} for $c \in \{5, 6, 8, 10\}$ and of the harmonic-mean
